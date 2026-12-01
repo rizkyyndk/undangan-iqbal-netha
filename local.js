@@ -6,10 +6,19 @@
   const safe = (value) => String(value ?? "").replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
   const setText = (selector, value, root=document) => { const el=$(selector,root); if(el && value != null) el.textContent=String(value); return el; };
   const setImage = (img, src, alt) => {
-    if (!img || !src) return;
-    img.src = src; img.setAttribute("data-src", src); img.removeAttribute("data-original");
-    if (alt) img.alt = alt;
-    img.classList.remove("lazyload");
+      if (!img || !src) return;
+
+      if (alt) img.alt = alt;
+
+      // Native lazy loading
+      img.loading = "lazy";
+      img.decoding = "async";
+
+      img.src = src;
+
+      img.removeAttribute("data-src");
+      img.removeAttribute("data-original");
+      img.classList.remove("lazyload");
   };
   const firstName = name => String(name || "").trim().split(/\s+/)[0] || "";
   const secondName = name => String(name || "").trim().split(/\s+/)[1] || firstName(name);
@@ -264,11 +273,48 @@
 
   // Initialize the original theme cover animations (the source page called this from its loader script).
   if (typeof runAnimationOrnamentCover === "function") runAnimationOrnamentCover();
+  // Tampilkan cover setelah seluruh aset cover siap,
+  // tanpa menunggu foto galeri dan story.
+    let coverRevealed = false;
 
-  // Remove the loading veil only after the local page assets have had a chance to render.
-  window.addEventListener("load", () => {
-    const loader = $(".loader-wrapper");
-    if (loader) { loader.style.opacity="0"; setTimeout(()=>loader.remove(),450); }
-    if (window.ScrollTrigger) ScrollTrigger.refresh();
-  }, {once:true});
+    const revealCover = () => {
+        if (coverRevealed) return;
+        coverRevealed = true;
+
+        const loader = $(".loader-wrapper");
+
+        if (loader) {
+            loader.style.transition = "opacity .35s ease";
+            loader.style.opacity = "0";
+
+            setTimeout(() => loader.remove(), 400);
+        }
+
+        if (window.ScrollTrigger) {
+            ScrollTrigger.refresh();
+        }
+    };
+
+    const coverImages = $$(".cover-section img");
+
+    Promise.all(
+        coverImages.map(img => {
+            if (typeof img.decode === "function") {
+                return img.decode().catch(() => {});
+            }
+
+            if (img.complete) {
+                return Promise.resolve();
+            }
+
+            return new Promise(resolve => {
+                img.addEventListener("load", resolve, { once: true });
+                img.addEventListener("error", resolve, { once: true });
+            });
+        })
+    ).then(revealCover);
+
+    // Pengaman jika ada gambar cover yang gagal dimuat.
+    setTimeout(revealCover, 5000);
+
 })();

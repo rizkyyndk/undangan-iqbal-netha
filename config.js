@@ -23,7 +23,7 @@ window.WEDDING = {
   previewDemoWishes: true,
   dateISO: "2026-12-13T08:00:00+07:00",
   dateLabel: "Minggu, 13 Desember 2026",
-  dateHeader: { weekday: "MINGGU", month: "DESEMBER", day: "13", year: "2026", time: "JAM 08:00" },
+  dateHeader: { weekday: "MINGGU", month: "DESEMBER", day: "13", year: "2026", time: "Desember" },
   akad: { date: "13 Desember 2026", weekday: "Minggu", time: "08:00 - 10:00" },
   resepsi: { date: "13 Desember 2026", weekday: "Minggu", time: "11:00 - 13:00" },
   venue: "Pondok Selera 2",
@@ -34,7 +34,7 @@ window.WEDDING = {
     { date: "2013", title: "Pertama kali bertemu sebagai awal pertemuan dari perjalanan kami.", photo: "assets/images/other/story-1.jpg" },
     { date: "2023", title: "Saling mengenali satu sama lain dan mulai merencanakan hal-hal yang ingin digapai bersama.", photo: "assets/images/other/story-2.jpg" },
     { date: "2025", title: "Memantapkan hati untuk melangkah di tahun berikutnya", text: "Dengan doa dan restu keluarga kami memutuskan untuk melangkah lebih jauh.", photo: "assets/images/other/story-3.jpg" },
-    { date: "2026", title: "Agustus 2026: Melangsungkan lamaran pertemuan antara 2 keluarga dengan maksud untuk melanjutkan hubungan ke jenjang yang lebih serius.", text: "13 Desember 2026: Hari bahagia yang kami nantikan.", photo: "assets/images/other/story-4.jpg" }
+    { date: "2026", title: "Agustus 2026: Melangsungkan lamaran pertemuan antara 2 keluarga dengan maksud untuk melanjutkan hubungan ke jenjang yang lebih serius.", photo: "assets/images/other/story-4.jpg" }
     // { date: "2019", title: "Pertama kali bertemu", text: "Awal pertemuan sederhana yang menjadi bagian penting dalam perjalanan kami.", photo: "assets/images/other/story-1.jpg" },
     // { date: "2021", title: "Mulai mengenal", text: "Kami mulai mengenal satu sama lain, berbagi cerita, dan tumbuh bersama.", photo: "assets/images/other/story-2.jpg" },
     // { date: "2024", title: "Memantapkan hati", text: "Dengan doa dan restu keluarga, kami memutuskan melangkah ke jenjang yang lebih serius.", photo: "assets/images/other/story-3.jpg" },

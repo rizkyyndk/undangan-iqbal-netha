@@ -91,7 +91,7 @@
   const storyBg = $(".story-background", storySection || document);
   setImage(storyBg, data.storyBackground, "Story background");
   const storyIntro = $(".story-section .story-description .text-center");
-  if (storyIntro) storyIntro.textContent = data.storyIntro || "Dua jiwa namun satu pikiran, dua hati namun satu perasaan";
+  if (storyIntro) storyIntro.textContent = data.storyIntro;
   const storyItems = $$(".story-section .timeline-container");
   (data.story || []).forEach((story, i) => {
     const item = storyItems[i]; if (!item) return;

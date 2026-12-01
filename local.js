@@ -10,15 +10,35 @@
 
       if (alt) img.alt = alt;
 
-      // Native lazy loading
-      img.loading = "lazy";
       img.decoding = "async";
 
-      img.src = src;
+      // Gunakan Lazysizes untuk pemuatan bertahap.
+      if (window.lazySizes && window.lazySizes.loader) {
 
-      img.removeAttribute("data-src");
-      img.removeAttribute("data-original");
-      img.classList.remove("lazyload");
+          img.setAttribute("data-src", src);
+
+          img.removeAttribute("src");
+          img.removeAttribute("data-original");
+
+          img.classList.remove(
+              "lazyloaded",
+              "lazyloading",
+              "lazyerror"
+          );
+
+          img.classList.add("lazyload");
+
+      } else {
+
+          // Fallback jika library Lazysizes gagal dimuat.
+          img.loading = "lazy";
+          img.src = src;
+
+          img.removeAttribute("data-src");
+          img.removeAttribute("data-original");
+
+          img.classList.remove("lazyload");
+      }
   };
   const firstName = name => String(name || "").trim().split(/\s+/)[0] || "";
   const secondName = name => String(name || "").trim().split(/\s+/)[1] || firstName(name);
@@ -271,6 +291,11 @@
     musicControl.hidden=true;
   }
 
+  // Pastikan Lazysizes memeriksa seluruh gambar dinamis.
+  if (window.lazySizes && window.lazySizes.loader) {
+      window.lazySizes.loader.checkElems();
+  }
+      
   // Initialize the original theme cover animations (the source page called this from its loader script).
   if (typeof runAnimationOrnamentCover === "function") runAnimationOrnamentCover();
   // Tampilkan cover setelah seluruh aset cover siap,

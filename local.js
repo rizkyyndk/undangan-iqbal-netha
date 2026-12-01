@@ -149,16 +149,16 @@
   // Contoh ucapan preview. Ini data demo, bukan komentar asli dari undangan referensi.
   // Jumlah contoh dibuat cukup agar scrollbar internal terlihat seperti Theme 77.
   const defaultWishes = [
-    {name:"Keluarga dan Sahabat", message:"Semoga seluruh rangkaian acara berjalan lancar dan menjadi awal kehidupan yang penuh kebahagiaan."},
-    {name:"Teman Terdekat", message:"Selamat menempuh hidup baru. Semoga selalu saling menyayangi, melengkapi, dan menguatkan."},
-    {name:"Sahabat", message:"Semoga hari bahagia ini menjadi awal perjalanan yang penuh berkah dan kebahagiaan."},
-    {name:"Keluarga Besar", message:"Selamat atas hari bahagianya. Semoga rumah tangga yang dibangun selalu dipenuhi ketenangan, kesehatan, rezeki yang baik, dan kasih sayang."},
-    {name:"Sahabat Sekolah", message:"Ikut senang melihat kalian sampai di tahap ini. Semoga selalu kompak, saling memahami, dan tetap menjadi tempat pulang terbaik satu sama lain."},
-    {name:"Rekan Kerja", message:"Selamat menjalani babak baru. Semoga semua persiapan hingga hari pernikahan berjalan lancar dan kehidupan bersama selalu diberi keberkahan."},
-    {name:"Teman Kuliah", message:"Doa terbaik untuk kalian berdua. Semoga cinta dan persahabatan terus tumbuh, baik dalam hari-hari yang mudah maupun saat menghadapi tantangan."},
-    {name:"Saudara", message:"Semoga menjadi keluarga yang sakinah, mawaddah, warahmah. Saling menjaga, menghargai, dan menguatkan sepanjang perjalanan."},
-    {name:"Tetangga", message:"Selamat berbahagia. Semoga acara berlangsung lancar, semua keluarga diberi kesehatan, dan kalian selalu hidup rukun serta bahagia."},
-    {name:"Sahabat Lama", message:"Akhirnya hari yang dinanti tiba. Semoga setiap langkah setelah ini membawa cerita indah, kesabaran, dan kebahagiaan yang terus bertambah."}
+    // {name:"Keluarga dan Sahabat", message:"Semoga seluruh rangkaian acara berjalan lancar dan menjadi awal kehidupan yang penuh kebahagiaan."},
+    // {name:"Teman Terdekat", message:"Selamat menempuh hidup baru. Semoga selalu saling menyayangi, melengkapi, dan menguatkan."},
+    // {name:"Sahabat", message:"Semoga hari bahagia ini menjadi awal perjalanan yang penuh berkah dan kebahagiaan."},
+    // {name:"Keluarga Besar", message:"Selamat atas hari bahagianya. Semoga rumah tangga yang dibangun selalu dipenuhi ketenangan, kesehatan, rezeki yang baik, dan kasih sayang."},
+    // {name:"Sahabat Sekolah", message:"Ikut senang melihat kalian sampai di tahap ini. Semoga selalu kompak, saling memahami, dan tetap menjadi tempat pulang terbaik satu sama lain."},
+    // {name:"Rekan Kerja", message:"Selamat menjalani babak baru. Semoga semua persiapan hingga hari pernikahan berjalan lancar dan kehidupan bersama selalu diberi keberkahan."},
+    // {name:"Teman Kuliah", message:"Doa terbaik untuk kalian berdua. Semoga cinta dan persahabatan terus tumbuh, baik dalam hari-hari yang mudah maupun saat menghadapi tantangan."},
+    // {name:"Saudara", message:"Semoga menjadi keluarga yang sakinah, mawaddah, warahmah. Saling menjaga, menghargai, dan menguatkan sepanjang perjalanan."},
+    // {name:"Tetangga", message:"Selamat berbahagia. Semoga acara berlangsung lancar, semua keluarga diberi kesehatan, dan kalian selalu hidup rukun serta bahagia."},
+    // {name:"Sahabat Lama", message:"Akhirnya hari yang dinanti tiba. Semoga setiap langkah setelah ini membawa cerita indah, kesabaran, dan kebahagiaan yang terus bertambah."}
   ];
   const showDemoWishes = data.previewDemoWishes !== false;
   function renderWishes() {

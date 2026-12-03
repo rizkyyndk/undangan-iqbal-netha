@@ -63,7 +63,7 @@
     const cells = $$('tr td', headerTable);
     const spans = cells.map(td => td.querySelector("span") || td);
     const d = data.dateHeader || {};
-    if (spans[0]) spans[0].textContent = d.month || "DESEMBER";
+    if (spans[0]) spans[0].textContent = d.month ?? "";
     if (spans[1]) spans[1].textContent = d.weekday || "SABTU";
     if (spans[2]) spans[2].textContent = d.day || "12";
     if (spans[3]) spans[3].textContent = d.time || "JAM 08:00";

@@ -9,13 +9,13 @@ window.WEDDING = {
     name: "Mochammad Iqbal Fathoni, S.Ak.",
     parents: "Putra pertama dari Bapak Muhamad Lutfi, S.T. (alm) & Ibu Tetty Hernawati, A.Md.Ak.",
     instagram: "https://www.instagram.com/iqbal.fthni/",
-    photo: "assets/images/other/profile iqbal.jpeg"
+    photo: "assets/images/other/profile-iqbal.jpg"
   },
   bride: {
     name: "Netha Aura Nabila, S.Psi.",
     parents: "Putri ketiga dari Bapak H. Yayan Mulyana, S.H. & Ibu Hj. Ria Sutriani, A.Md.Keb.",
     instagram: "https://www.instagram.com/nethaauuu",
-    photo: "assets/images/other/profile netha.jpeg"
+    photo: "assets/images/other/profile-netha.jpg"
   },
   guestDefault: "Nama Tamu",
   // Tampilkan contoh ucapan agar area guestbook dapat dipreview dengan scroll.
@@ -23,7 +23,7 @@ window.WEDDING = {
   previewDemoWishes: true,
   dateISO: "2026-12-13T08:00:00+07:00",
   dateLabel: "Minggu, 13 Desember 2026",
-  dateHeader: { weekday: "MINGGU", month: "DESEMBER", day: "13", year: "2026", time: "Desember" },
+  dateHeader: { weekday: "MINGGU", day: "13", year: "2026", time: "Desember" },
   akad: { date: "13 Desember 2026", weekday: "Minggu", time: "08:00 - 10:00" },
   resepsi: { date: "13 Desember 2026", weekday: "Minggu", time: "11:00 - 13:00" },
   venue: "Pondok Selera 2",
@@ -58,7 +58,7 @@ window.WEDDING = {
   giftRecipient: "Netha Aura Nabila",
   giftPhone: "0853-1035-0153",
   giftAddress: "Kp. Pabuaran RT.04/RW.02, Kel. Manis Jaya, Kec. Jatiuwung, Kota Tangerang.",
-  youtubeUrl: "https://www.youtube.com/watch?v=4efVf1pta0c",
+  youtubeUrl: "",
   liveStreamUrl: "https://www.youtube.com/watch?v=WvusxKTt_ig",
   musicUrl: "assets/music/nadhif.mp3",
   // musicUrl: "assets/music/wedding.mp3",

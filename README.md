@@ -1,6 +1,10 @@
 run local:
 php -S localhost:8080
 
+supabase:
+https://klgysgyipjvzvukkktfl.supabase.co
+sb_publishable_O8tcfkIJ0tP73hBZkCQ2gA_YAlAhhZq
+
 # Yama Theme 77 — Local Reconstruction V5
 
 V5 memakai struktur HTML, stylesheet, JavaScript animasi, dan komposisi aset dari source template Yama 5161 yang diberikan pengguna (HTML source + HAR). Tujuannya adalah memperbaiki ketidaksesuaian V4 dengan mengembalikan susunan section dan layout tema aslinya.

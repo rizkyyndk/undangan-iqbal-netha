@@ -1,6 +1,14 @@
 (() => {
   "use strict";
   const data = window.WEDDING || {};
+    // Supabase Configuration
+  const SUPABASE_URL = "https://klgysgyipjvzvukkktfl.supabase.co";
+  const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_O8tcfkIJ0tP73hBZkCQ2gA_YAlAhhZq";
+
+  const supabaseClient = window.supabase?.createClient?.(
+    SUPABASE_URL,
+    SUPABASE_PUBLISHABLE_KEY
+  );
   const $ = (selector, root=document) => root.querySelector(selector);
   const $$ = (selector, root=document) => [...root.querySelectorAll(selector)];
   const safe = (value) => String(value ?? "").replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
@@ -165,73 +173,223 @@
     if (map) map.href = data.mapUrl || "https://maps.google.com";
   });
 
-  // RSVP form: save the wish locally for preview and optionally open WhatsApp when configured.
+  
+  // RSVP form: save wishes to Supabase for all invitation guests.
   const form = $("#formUcapan");
   setImage($(".rsvp-section .image-wrapper img"), data.rsvpPhoto, "Foto pasangan");
+
   const rsvpName = $("#nama");
   if (rsvpName) rsvpName.value = guest;
+
   const wishesRoot = $("#localWishes");
-  const storageKey = "yama-v5-wishes";
   let wishes = [];
-  try { wishes = JSON.parse(localStorage.getItem(storageKey) || "[]"); } catch { wishes = []; }
-  if (!Array.isArray(wishes)) wishes = [];
-  // Contoh ucapan preview. Ini data demo, bukan komentar asli dari undangan referensi.
-  // Jumlah contoh dibuat cukup agar scrollbar internal terlihat seperti Theme 77.
-  const defaultWishes = [
-    // {name:"Keluarga dan Sahabat", message:"Semoga seluruh rangkaian acara berjalan lancar dan menjadi awal kehidupan yang penuh kebahagiaan."},
-    // {name:"Teman Terdekat", message:"Selamat menempuh hidup baru. Semoga selalu saling menyayangi, melengkapi, dan menguatkan."},
-    // {name:"Sahabat", message:"Semoga hari bahagia ini menjadi awal perjalanan yang penuh berkah dan kebahagiaan."},
-    // {name:"Keluarga Besar", message:"Selamat atas hari bahagianya. Semoga rumah tangga yang dibangun selalu dipenuhi ketenangan, kesehatan, rezeki yang baik, dan kasih sayang."},
-    // {name:"Sahabat Sekolah", message:"Ikut senang melihat kalian sampai di tahap ini. Semoga selalu kompak, saling memahami, dan tetap menjadi tempat pulang terbaik satu sama lain."},
-    // {name:"Rekan Kerja", message:"Selamat menjalani babak baru. Semoga semua persiapan hingga hari pernikahan berjalan lancar dan kehidupan bersama selalu diberi keberkahan."},
-    // {name:"Teman Kuliah", message:"Doa terbaik untuk kalian berdua. Semoga cinta dan persahabatan terus tumbuh, baik dalam hari-hari yang mudah maupun saat menghadapi tantangan."},
-    // {name:"Saudara", message:"Semoga menjadi keluarga yang sakinah, mawaddah, warahmah. Saling menjaga, menghargai, dan menguatkan sepanjang perjalanan."},
-    // {name:"Tetangga", message:"Selamat berbahagia. Semoga acara berlangsung lancar, semua keluarga diberi kesehatan, dan kalian selalu hidup rukun serta bahagia."},
-    // {name:"Sahabat Lama", message:"Akhirnya hari yang dinanti tiba. Semoga setiap langkah setelah ini membawa cerita indah, kesabaran, dan kebahagiaan yang terus bertambah."}
-  ];
+
+  const defaultWishes = [];
   const showDemoWishes = data.previewDemoWishes !== false;
+
+  function formatWishTime(value) {
+    const date = new Date(value);
+    if (Number.isNaN(date.getTime())) return "Baru saja";
+
+    return new Intl.DateTimeFormat("id-ID", {
+      dateStyle: "medium",
+      timeStyle: "short",
+      timeZone: "Asia/Jakarta"
+    }).format(date);
+  }
+
   function renderWishes() {
     if (!wishesRoot) return;
-    // Contoh ucapan tetap ditampilkan pada mode preview, termasuk setelah tamu mengirim ucapan.
-    // Dengan begitu area komentar tetap menunjukkan perilaku scroll saat diuji.
-    const list = showDemoWishes ? [...wishes, ...defaultWishes] : wishes;
+
+    const list = showDemoWishes
+      ? [...wishes, ...defaultWishes]
+      : wishes;
+
     if (!list.length) {
-      wishesRoot.innerHTML = '<p class="mb-4">Belum ada ucapan. Jadilah yang pertama mengirimkan doa.</p>';
+      wishesRoot.innerHTML =
+        '<p class="mb-4">Belum ada ucapan. Jadilah yang pertama mengirimkan doa.</p>';
       return;
     }
-    wishesRoot.innerHTML = list.map(w => `<div class="wish"><div class="wish-badge"><h6>${safe((w.name || "T").trim().charAt(0).toUpperCase())}</h6></div><div class="wish-description"><div class="clearfix"><div class="float-start"><h6 style="font-size:1.17rem;">${safe(w.name || "Tamu")}</h6></div></div><p style="white-space:pre-line;">${safe(w.message || "")}</p><small class="text-muted">${safe(w.time || "Ucapan dari keluarga dan sahabat")}</small></div></div>`).join("");
+
+    wishesRoot.innerHTML = list.map(w => `
+      <div class="wish">
+        <div class="wish-badge">
+          <h6>${safe((w.name || "T").trim().charAt(0).toUpperCase())}</h6>
+        </div>
+        <div class="wish-description">
+          <div class="clearfix">
+            <div class="float-start">
+              <h6 style="font-size:1.17rem;">${safe(w.name || "Tamu")}</h6>
+            </div>
+          </div>
+          <p style="white-space:pre-line;">${safe(w.message || "")}</p>
+          <small class="text-muted">${safe(w.time || "Baru saja")}</small>
+        </div>
+      </div>
+    `).join("");
   }
-  renderWishes();
+
   function toast(message) {
-    if (window.iziToast) { iziToast.success({message, position:"topRight", timeout:2200}); return; }
+    if (window.iziToast) {
+      iziToast.success({
+        message,
+        position: "topRight",
+        timeout: 2500
+      });
+      return;
+    }
+
     const el = document.createElement("div");
-    el.textContent = message; el.style.cssText = "position:fixed;z-index:99999;bottom:24px;left:50%;transform:translateX(-50%);background:#3e4546;color:white;padding:12px 18px;border-radius:30px;box-shadow:0 8px 24px #0002";
-    document.body.appendChild(el); setTimeout(()=>el.remove(),2200);
+    el.textContent = message;
+    el.style.cssText =
+      "position:fixed;z-index:99999;bottom:24px;left:50%;transform:translateX(-50%);background:#3e4546;color:white;padding:12px 18px;border-radius:30px;box-shadow:0 8px 24px #0002";
+
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 2500);
   }
-  if (form) form.addEventListener("submit", e => e.preventDefault());
+
+  // Load all public wishes from Supabase.
+  async function loadWishes() {
+    if (!supabaseClient) {
+      console.error("Supabase client belum berhasil dimuat.");
+      if (wishesRoot) {
+        wishesRoot.innerHTML =
+          "<p>Belum dapat terhubung ke database.</p>";
+      }
+      return;
+    }
+
+    const { data: rows, error } = await supabaseClient
+      .from("wishes")
+      .select("id, name, message, created_at")
+      .order("created_at", { ascending: false })
+      .limit(50);
+
+    if (error) {
+      console.error("Gagal mengambil ucapan:", error);
+
+      if (wishesRoot) {
+        wishesRoot.innerHTML =
+          "<p>Ucapan belum dapat dimuat. Silakan muat ulang halaman.</p>";
+      }
+      return;
+    }
+
+    wishes = (rows || []).map(row => ({
+      name: row.name,
+      message: row.message,
+      time: formatWishTime(row.created_at)
+    }));
+
+    renderWishes();
+  }
+
+  // Initial display and database loading.
+  renderWishes();
+  loadWishes();
+
+  if (form) {
+    form.addEventListener("submit", e => e.preventDefault());
+  }
+
   const sendButton = $("#btnUcapan");
+
   if (sendButton && form) {
-    sendButton.addEventListener("click", () => {
+    sendButton.addEventListener("click", async e => {
+      e.preventDefault();
+
       if (!form.reportValidity()) return;
+
+      if (!supabaseClient) {
+        toast("Koneksi database belum tersedia.");
+        return;
+      }
+
       const name = (rsvpName?.value || guest).trim();
       const message = ($("#komentar")?.value || "").trim();
-      const attendance = $("input[name='rsvp']:checked", form)?.value || "Belum memilih kehadiran";
-      const count = $("select[name='jumlah']", form)?.value || "1";
-      wishes.unshift({name, message: `${attendance} · ${count} orang\n${message}`, time:"Baru saja"});
-      wishes = wishes.slice(0,30);
-      try { localStorage.setItem(storageKey, JSON.stringify(wishes)); } catch {}
-      renderWishes();
-      if (wishesRoot) wishesRoot.scrollTop = 0;
-      const number = String(data.rsvpWhatsapp || "").replace(/\D/g, "");
-      if (number) {
-        const body = `Assalamu'alaikum, saya ${name}. Konfirmasi: ${attendance}. Jumlah tamu: ${count}. ${message}`;
-        window.open(`https://wa.me/${number}?text=${encodeURIComponent(body)}`, "_blank", "noopener");
+
+      const attendance =
+        $("input[name='rsvp']:checked", form)?.value ||
+        "Belum memilih kehadiran";
+
+      const count =
+        $("select[name='jumlah']", form)?.value || "1";
+
+      if (!name || !message) {
+        toast("Nama dan ucapan wajib diisi.");
+        return;
       }
-      form.reset(); if (rsvpName) rsvpName.value = guest;
-      toast(number ? "Ucapan disimpan dan WhatsApp dibuka." : "Ucapan tersimpan di preview lokal.");
+
+      if (name.length > 100 || message.length > 2000) {
+        toast("Nama atau ucapan melebihi batas karakter.");
+        return;
+      }
+
+      const number = String(data.rsvpWhatsapp || "").replace(/\D/g, "");
+
+      // Prepare WhatsApp notification without blocking the database request.
+      let whatsappWindow = null;
+
+      if (number) {
+        whatsappWindow = window.open("about:blank", "_blank");
+      }
+
+      sendButton.disabled = true;
+
+      try {
+        // Save only public wish data.
+        const { error } = await supabaseClient
+          .from("wishes")
+          .insert({
+            name: name,
+            message: message
+          });
+
+        if (error) {
+          console.error("Gagal menyimpan ucapan:", error);
+
+          if (whatsappWindow) whatsappWindow.close();
+
+          toast("Ucapan gagal disimpan. Silakan coba lagi.");
+          return;
+        }
+
+        // Refresh the shared wish list from the database.
+        await loadWishes();
+
+        if (wishesRoot) wishesRoot.scrollTop = 0;
+
+        // Send attendance details to WhatsApp if configured.
+        if (number && whatsappWindow) {
+          const body =
+            `Assalamu'alaikum, saya ${name}. ` +
+            `Konfirmasi: ${attendance}. ` +
+            `Jumlah tamu: ${count}. ${message}`;
+
+          whatsappWindow.location.href =
+            `https://wa.me/${number}?text=${encodeURIComponent(body)}`;
+        }
+
+        form.reset();
+
+        if (rsvpName) rsvpName.value = guest;
+
+        toast("Ucapan berhasil dikirim dan disimpan online.");
+
+      } catch (error) {
+        console.error("Kesalahan pengiriman ucapan:", error);
+
+        if (whatsappWindow) whatsappWindow.close();
+
+        toast("Terjadi kesalahan koneksi. Silakan coba lagi.");
+
+      } finally {
+        sendButton.disabled = false;
+      }
     });
   }
-  // RSVP attendance toggles the guest count in the same way as the reference.
+
+
   $$("input[name='rsvp']").forEach(radio => radio.addEventListener("change", () => {
     const count = $(".jumlah_orang");
     if (count) count.style.display = radio.value === "Hadir" && radio.checked ? "block" : ( $("#hadir")?.checked ? "block" : "none");
